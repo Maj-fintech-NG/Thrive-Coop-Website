@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07563f">
+  <meta name="description"
+    content="THRIVE Savings & Credit Cooperative Society Ltd. A community for saving, access to credit, and shared progress.">
+  <title>THRIVE — Keep Thriving</title>
+  <style>
+    @font-face {
+      font-family: Montserrat;
+      src: url("assets/montserrat-regular.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: Montserrat;
+      src: url("assets/montserrat-bold.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap
+    }
+
+    :root {
+      --green: #07563f;
+      --deep: #063c30;
+      --gold: #bd902b;
+      --ink: #18352c;
+      --muted: #607369;
+      --cream: #f8f8f2;
+      --line: #dce7de
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      font-family: Montserrat, Arial, sans-serif;
+      color: var(--ink);
+      background: #fff;
+      font-size: 16px;
+      line-height: 1.55
+    }
+
+    button,
+    a {
+      font: inherit
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 48px));
+      margin: auto
+    }
+
+    .skip {
+      position: absolute;
+      left: -9999px
+    }
+
+    .skip:focus {
+      left: 12px;
+      top: 12px;
+      z-index: 20;
+      background: #fff;
+      padding: 10px
+    }
+
+    .top {
+      border-bottom: 1px solid #edf1ec;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 10
+    }
+
+    .nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      gap: 36px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 220px
+    }
+
+    .brand img {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      object-position: 50% 12%;
+      border-radius: 10px
+    }
+
+    .brand b {
+      display: block;
+      color: var(--green);
+      letter-spacing: .16em;
+      font-size: 20px;
+      line-height: 1
+    }
+
+    .brand small {
+      display: block;
+      font-size: 10px;
+      letter-spacing: .11em;
+      color: var(--muted);
+      margin-top: 5px
+    }
+
+    .links {
+      display: flex;
+      gap: 30px;
+      margin: auto;
+      font-size: 14px;
+      font-weight: 600
+    }
+
+    .links a:hover,
+    .links a:focus-visible {
+      color: var(--gold)
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 7px;
+      padding: 13px 20px;
+      font-weight: 700;
+      font-size: 14px;
+      min-height: 48px;
+      border: 1px solid transparent;
+      transition: transform .2s, background .2s, box-shadow .2s
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px #073c3020
+    }
+
+    .btn:focus-visible,
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #d6a841;
+      outline-offset: 3px
+    }
+
+    .primary {
+      background: var(--green);
+      color: white
+    }
+
+    .primary:hover {
+      background: var(--deep)
+    }
+
+    .outline {
+      border-color: var(--green);
+      color: var(--green);
+      background: #fff
+    }
+
+    .light {
+      background: #fff;
+      color: var(--green)
+    }
+
+    .menu {
+      display: none;
+      border: 0;
+      background: none;
+      color: var(--green);
+      font-size: 25px
+    }
+
+    .hero {
+      overflow: hidden;
+      background: linear-gradient(105deg, #f9fbf7 0%, #f7faf4 52%, #e9f1e9 100%)
+    }
+
+    .hero-grid {
+      min-height: 640px;
+      display: grid;
+      grid-template-columns: 1.07fr .93fr;
+      align-items: center;
+      gap: 38px;
+      padding: 76px 0 82px
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: .17em;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--green)
+    }
+
+    .eyebrow:before {
+      content: "";
+      width: 26px;
+      height: 2px;
+      background: var(--gold)
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0
+    }
+
+    h1 {
+      font-family: Montserrat, Arial, sans-serif;
+      font-weight: 500;
+      letter-spacing: -.045em;
+      font-size: clamp(54px, 6vw, 82px);
+      line-height: 1.06;
+      margin: 24px 0
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--green)
+    }
+
+    .lead {
+      color: #4f665b;
+      font-size: 18px;
+      max-width: 520px;
+      line-height: 1.75
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 31px 0 36px
+    }
+
+    .hero-ctas .btn {
+      padding: 15px 24px
+    }
+
+    .reassure {
+      border-top: 1px solid #dce8dd;
+      padding-top: 22px;
+      max-width: 470px;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .visual {
+      min-height: 485px;
+      position: relative;
+      display: grid;
+      place-items: center
+    }
+
+    .ring {
+      position: absolute;
+      width: min(100%, 480px);
+      aspect-ratio: 1;
+      border: 1px solid #d3dfce;
+      border-radius: 50%
+    }
+
+    .ring:before,
+    .ring:after {
+      content: "";
+      position: absolute;
+      border: 1px solid #d3dfce;
+      border-radius: 50%;
+      inset: 33px
+    }
+
+    .ring:after {
+      inset: 67px
+    }
+
+    .logo-card {
+      position: relative;
+      width: 78%;
+      max-width: 390px;
+      aspect-ratio: 1;
+      background: #fff;
+      border-radius: 50% 50% 46% 46%;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 35px 80px #154d3020;
+      overflow: hidden
+    }
+
+    .logo-card img {
+      width: 94%;
+      height: 94%;
+      object-fit: contain
+    }
+
+    .leaf {
+      position: absolute;
+      width: 125px;
+      height: 48px;
+      background: #c9952e;
+      border-radius: 100% 0;
+      opacity: .18;
+      transform: rotate(-35deg);
+      right: 0;
+      top: 65px
+    }
+
+    .leaf.two {
+      background: #086444;
+      transform: rotate(35deg);
+      left: 0;
+      right: auto;
+      top: auto;
+      bottom: 55px
+    }
+
+    .section {
+      padding: 100px 0
+    }
+
+    .section-title {
+      font-family: Montserrat, Arial, sans-serif;
+      font-size: clamp(38px, 4vw, 52px);
+      font-weight: 500;
+      letter-spacing: -.035em;
+      line-height: 1.15;
+      margin: 18px 0
+    }
+
+    .section-intro {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 17px
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 95px;
+      align-items: center
+    }
+
+    .about-art {
+      min-height: 390px;
+      background: var(--deep);
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+      padding: 42px;
+      color: #fff;
+      display: flex;
+      align-items: end
+    }
+
+    .about-art:before {
+      content: "";
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      border: 1px solid #ffffff40;
+      border-radius: 50%;
+      left: -140px;
+      top: -130px;
+      box-shadow: 0 0 0 50px #ffffff08, 0 0 0 100px #ffffff08
+    }
+
+    .about-art span {
+      position: relative;
+      font-family: Montserrat, Arial, sans-serif;
+      font-size: 37px;
+      line-height: 1.2;
+      max-width: 320px
+    }
+
+    .about-art i {
+      color: #deb953;
+      font-style: normal
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      font-size: 17px
+    }
+
+    .features {
+      background: var(--cream)
+    }
+
+    .feature-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 34px
+    }
+
+    .feature-head p {
+      max-width: 380px;
+      color: var(--muted)
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e6ebe5;
+      border-radius: 12px;
+      padding: 34px;
+      min-height: 260px
+    }
+
+    .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #edf5ef;
+      display: grid;
+      place-items: center;
+      color: var(--green);
+      font-size: 25px;
+      margin-bottom: 30px
+    }
+
+    .card h3 {
+      font-family: Montserrat, Arial, sans-serif;
+      font-size: 25px;
+      font-weight: 500;
+      margin-bottom: 12px
+    }
+
+    .card p {
+      color: var(--muted);
+      margin: 0
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+      margin-top: 48px
+    }
+
+    .step {
+      border-top: 2px solid var(--line);
+      padding-top: 22px
+    }
+
+    .step b {
+      display: inline-grid;
+      place-items: center;
+      background: #eaf3eb;
+      color: var(--green);
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 18px
+    }
+
+    .step h3 {
+      font-size: 20px;
+      margin-bottom: 10px
+    }
+
+    .step p {
+      color: var(--muted)
+    }
+
+    .cta {
+      background: var(--green);
+      color: #fff;
+      padding: 72px 0
+    }
+
+    .cta-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px
+    }
+
+    .cta h2 {
+      font-family: Montserrat, Arial, sans-serif;
+      font-size: clamp(38px, 4vw, 54px);
+      font-weight: 500;
+      margin: 10px 0
+    }
+
+    .cta p {
+      color: #d8e9dd;
+      margin: 0
+    }
+
+    .cta .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .cta .outline {
+      border-color: #b7d0bf;
+      background: transparent;
+      color: #fff
+    }
+
+    footer {
+      padding: 48px 0;
+      background: #063c30;
+      color: #d6e6dc
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+      align-items: center
+    }
+
+    footer strong {
+      font-size: 20px;
+      letter-spacing: .15em;
+      color: #fff
+    }
+
+    footer p {
+      font-size: 14px;
+      margin: 8px 0 0
+    }
+
+    footer a {
+      text-decoration: underline;
+      text-underline-offset: 4px
+    }
+
+    dialog {
+      border: 0;
+      border-radius: 14px;
+      padding: 32px;
+      width: min(430px, calc(100% - 30px));
+      box-shadow: 0 25px 90px #001b1870
+    }
+
+    dialog::backdrop {
+      background: #092d27a8
+    }
+
+    dialog h2 {
+      font-family: Montserrat, Arial, sans-serif;
+      font-size: 30px
+    }
+
+    dialog p {
+      color: var(--muted)
+    }
+
+    .close {
+      float: right;
+      border: 0;
+      background: #edf2ee;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      font-size: 20px
+    }
+
+    @media(max-width:900px) {
+      .links {
+        gap: 15px
+      }
+
+      .nav {
+        gap: 15px
+      }
+
+      .brand {
+        min-width: 175px
+      }
+
+      .brand small {
+        display: none
+      }
+
+      .hero-grid {
+        min-height: 0
+      }
+
+      .about-grid {
+        gap: 35px
+      }
+    }
+
+    @media(max-width:700px) {
+      .wrap {
+        width: min(100% - 36px, 1180px)
+      }
+
+      .nav {
+        height: 70px;
+        justify-content: space-between
+      }
+
+      .brand {
+        min-width: 0
+      }
+
+      .brand img {
+        width: 46px;
+        height: 46px
+      }
+
+      .links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 20px;
+        box-shadow: 0 12px 20px #0001;
+        flex-direction: column
+      }
+
+      .links.open {
+        display: flex
+      }
+
+      .actions {
+        margin-left: auto
+      }
+
+      .actions .outline {
+        display: none
+      }
+
+      .actions .primary {
+        padding: 9px 12px;
+        font-size: 13px;
+        min-height: 40px
+      }
+
+      .menu {
+        display: block
+      }
+
+      .hero-grid {
+        display: flex;
+        flex-direction: column;
+        padding: 62px 0 45px;
+        gap: 15px;
+        align-items: stretch
+      }
+
+      h1 {
+        font-size: clamp(48px, 12vw, 70px)
+      }
+
+      .lead {
+        font-size: 17px
+      }
+
+      .visual {
+        min-height: 310px
+      }
+
+      .ring {
+        width: 310px
+      }
+
+      .logo-card {
+        width: 265px
+      }
+
+      .section {
+        padding: 70px 0
+      }
+
+      .about-grid {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: stretch
+      }
+
+      .about-art {
+        min-height: 270px
+      }
+
+      .feature-head {
+        display: block
+      }
+
+      .cards,
+      .steps {
+        grid-template-columns: 1fr
+      }
+
+      .card {
+        min-height: 0
+      }
+
+      .steps {
+        gap: 15px
+      }
+
+      .cta-inner,
+      footer .wrap {
+        display: block
+      }
+
+      .cta .buttons {
+        margin-top: 30px
+      }
+
+      footer .right {
+        margin-top: 25px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap nav"><a class="brand" href="#top" aria-label="THRIVE home"><img src="assets/thrive-logo.jpg"
+          alt=""><span><b>THRIVE</b><small>SAVINGS & CREDIT COOPERATIVE</small></span></a>
+      <nav class="links" id="links" aria-label="Main navigation"><a href="#about">About</a><a href="#benefits">Member
+          benefits</a><a href="#how-it-works">How to join</a><a href="#contact">Contact</a></nav>
+      <div class="actions"><a class="btn outline portal-link" data-action="login"
+          href="https://thrive-savings-and-credit-cooperative-society-ltd.members.akilaah.com/login?companyID=THRI-M0C1GM24">Member
+          login</a><a class="btn primary portal-link" data-action="signup"
+          href="https://thrive-savings-and-credit-cooperative-society-ltd.members.akilaah.com/sign-up/update">Join
+          THRIVE</a></div><button class="menu" id="menu" aria-label="Open menu" aria-expanded="false"
+        aria-controls="links">☰</button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div><span class="eyebrow">THRIVE cooperative society</span>
+          <h1>Grow together.<br><em>Keep thriving.</em></h1>
+          <p class="lead">A community built around saving, access to credit, and shared financial progress. Take the
+            next step toward your goals with THRIVE.</p>
+          <div class="hero-ctas"><a class="btn primary portal-link" data-action="signup"
+              href="https://thrive-savings-and-credit-cooperative-society-ltd.members.akilaah.com/sign-up/update">Become
+              a member</a><a class="btn outline portal-link" data-action="login"
+              href="https://thrive-savings-and-credit-cooperative-society-ltd.members.akilaah.com/login?companyID=THRI-M0C1GM24">Member
+              login</a></div>
+          <p class="reassure">Savings & Credit Coop. Soc. Ltd. &nbsp;·&nbsp; Together, we grow stronger.</p>
+        </div>
+        <div class="visual" aria-label="THRIVE cooperative logo">
+          <div class="ring"></div>
+          <div class="leaf"></div>
+          <div class="leaf two"></div>
+          <div class="logo-card"><img src="assets/thrive-logo.jpg"
+              alt="THRIVE Savings & Credit Cooperative Society Ltd. Keep Thriving logo"></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="about-art"><span>Better possibilities <i>grow together.</i></span></div>
+        <div class="about-copy"><span class="eyebrow">About THRIVE</span>
+          <h2 class="section-title">A cooperative built around its members.</h2>
+          <p>THRIVE Savings & Credit Cooperative Society Ltd. brings people together around a shared commitment to
+            financial growth.</p>
+          <p>Whether you are taking your first step toward consistent saving or exploring credit for a goal, membership
+            begins with a community that moves forward together.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section features" id="benefits">
+      <div class="wrap">
+        <div class="feature-head">
+          <div><span class="eyebrow">Why join</span>
+            <h2 class="section-title">Room to grow, together.</h2>
+          </div>
+          <p>Explore the opportunities cooperative membership can offer. Specific products and eligibility are provided
+            during onboarding.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="icon" aria-hidden="true">✦</div>
+            <h3>Build a saving habit</h3>
+            <p>Make space for your plans with a community that values steady financial progress.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">◎</div>
+            <h3>Explore credit</h3>
+            <p>Discover credit opportunities subject to the cooperative’s terms and eligibility requirements.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">❋</div>
+            <h3>Belong to more</h3>
+            <p>Join people working toward individual goals through a shared cooperative purpose.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="how-it-works">
+      <div class="wrap"><span class="eyebrow">Getting started</span>
+        <h2 class="section-title">Your next step is simple.</h2>
+        <p class="section-intro">Start your membership journey online, then explore the services available to you.</p>
+        <div class="steps">
+          <div class="step"><b>1</b>
+            <h3>Create your account</h3>
+            <p>Use the member signup page to begin your registration.</p>
+          </div>
+          <div class="step"><b>2</b>
+            <h3>Complete your profile</h3>
+            <p>Provide the details requested during the cooperative’s onboarding process.</p>
+          </div>
+          <div class="step"><b>3</b>
+            <h3>Keep thriving</h3>
+            <p>Sign in to your member account to view the options available to you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="cta" id="member-access">
+      <div class="wrap cta-inner">
+        <div><span class="eyebrow" style="color:#e2bd65">Your journey starts here</span>
+          <h2>Ready to keep thriving?</h2>
+          <p>Join the cooperative or return to your member account.</p>
+        </div>
+        <div class="buttons"><a class="btn light portal-link" data-action="signup"
+            href="https://thrive-savings-and-credit-cooperative-society-ltd.members.akilaah.com/sign-up/update">Become a
+            member</a><a class="btn outline portal-link" data-action="login"
+            href="https://thrive-savings-and-credit-cooperative-society-ltd.members.akilaah.com/login?companyID=THRI-M0C1GM24">Member
+            login</a></div>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="wrap">
+      <div><strong>THRIVE</strong>
+        <p>Savings & Credit Coop. Soc. Ltd. · Keep Thriving</p>
+      </div>
+      <div class="right">
+        <p>Member enquiries and contact details will be added here.</p>
+        <p>© <span id="year"></span> THRIVE Savings & Credit Coop. Soc. Ltd.</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const menu = document.getElementById('menu'), links = document.getElementById('links'); menu.onclick = () => { const open = links.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu') }; links.querySelectorAll('a').forEach(a => a.onclick = () => { links.classList.remove('open'); menu.setAttribute('aria-expanded', 'false') }); document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>
